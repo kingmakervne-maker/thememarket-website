@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thememarket - Premium WordPress Themes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eaeaea;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 28px;
+            font-weight: 700;
+            color: #2271b1;
+        }
+
+        .logo i {
+            color: #2271b1;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        nav a:hover, nav a.active {
+            color: #2271b1;
+            background-color: #f1f1f1;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #555;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .header-actions button:hover {
+            color: #2271b1;
+            background-color: #f1f1f1;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 30px;
+            padding: 8px 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 5px 10px;
+            width: 200px;
+            font-size: 16px;
+        }
+
+        /* Preview Controls */
+        .preview-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .device-selector {
+            position: relative;
+            display: inline-block;
+        }
+
+        .device-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .device-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .device-dropdown {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            z-index: 100;
+            margin-top: 5px;
+            border: 1px solid #eee;
+        }
+
+        .device-option {
+            padding: 12px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .device-option:hover {
+            background: #f5f5f5;
+        }
+
+        .device-option.active {
+            background: #e8f4fd;
+            color: #2271b1;
+        }
+
+        .device-option i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .preview-actions button {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .preview-actions button:hover {
+            background: #f5f5f5;
+        }
+
+        .preview-actions button.primary {
+            background: #2271b1;
+            color: white;
+            border-color: #2271b1;
+        }
+
+        .preview-actions button.primary:hover {
+            background: #1a5f8d;
+        }
+
+        /* Laptop Preview */
+        .laptop-preview {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .laptop-frame {
+            width: 100%;
+            height: 500px;
+            background: #1d2327;
+            border-radius: 10px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .laptop-screen {
+            width: calc(100% - 40px);
+            height: calc(100% - 40px);
+            background: white;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            border-radius: 5px;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        .website-preview {
+            max-width: 100%;
+            height: 100%;
+            overflow: auto;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .preview-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2271b1;
+        }
+
+        .preview-nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #555;
+        }
+
+        .preview-hero {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .preview-hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .preview-hero p {
+            font-size: 18px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .preview-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #2271b1;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        .preview-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .preview-feature {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+
+        .preview-feature i {
+            font-size: 30px;
+            color: #2271b1;
+            margin-bottom: 15px;
+        }
+
+        /* Theme Info */
+        .theme-info {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .theme-details {
+            flex: 2;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .theme-details h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .theme-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+        }
+
+        .theme-description {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .theme-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .theme-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-feature i {
+            color: #4CAF50;
+        }
+
+        .theme-purchase {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            align-self: flex-start;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2271b1;
+            margin-bottom: 15px;
+        }
+
+        .purchase-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #2271b1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: background 0.3s;
+        }
+
+        .purchase-btn:hover {
+            background: #1a5f8d;
+        }
+
+        .license-info {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Related Themes */
+        .related-themes {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .theme-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .theme-img {
+            height: 180px;
+            background: #1d2327;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .theme-card-info {
+            padding: 20px;
+        }
+
+        .theme-card-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .theme-card-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .theme-card-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .theme-price {
+            font-weight: 600;
+            font-size: 18px;
+            color: #2271b1;
+        }
+
+        .view-theme {
+            background: #f1f1f1;
+            color: #333;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .view-theme:hover {
+            background: #e5e5e5;
+        }
+
+        /* Footer */
+        footer {
+            background: #1d2327;
+            color: white;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: #a7aaad;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: #a7aaad;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #2c3338;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .theme-info {
+                flex-direction: column;
+            }
+            
+            .preview-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-features {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span>Thememarket</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#">Themes</a></li>
+                    <li><a href="#">Templates</a></li>
+                    <li><a href="#">Plugins</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search themes...">
+                </div>
+                <button><i class="fas fa-shopping-cart"></i></button>
+                <button><i class="fas fa-user"></i></button>
+            </div>
+        </header>
+
+        <div class="preview-controls">
+            <div class="device-selector">
+                <button class="device-btn">
+                    <i class="fas fa-laptop"></i>
+                    Default Device
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="device-dropdown">
+                    <div class="device-option active">
+                        <i class="fas fa-desktop"></i>
+                        Desktop
+                    </div>
+                    <div class="device-option">
+                        <i class="fas fa-laptop"></i>
+                        Laptop
+                    </div>
+                    <div class="device-option">
+                        <i class="fas fa-tablet-alt"></i>
+                        Tablet
+                    </div>
+                    <div class="device-option">
+                        <i class="fas fa-mobile-alt"></i>
+                        Mobile
+                    </div>
+                </div>
+            </div>
+            <div class="preview-actions">
+                <button>
+                    <i class="fas fa-expand"></i>
+                    Fullscreen
+                </button>
+                <button class="primary">
+                    <i class="fas fa-shopping-cart"></i>
+                    Purchase Theme
+                </button>
+            </div>
+        </div>
+
+        <div class="laptop-preview">
+            <div class="laptop-frame">
+                <div class="laptop-screen">
+                    <div class="website-preview">
+                        <div class="preview-header">
+                            <div class="preview-logo">BusinessPro</div>
+                            <div class="preview-nav">
+                                <a href="#">Home</a>
+                                <a href="#">About</a>
+                                <a href="#">Services</a>
+                                <a href="#">Portfolio</a>
+                                <a href="#">Blog</a>
+                                <a href="#">Contact</a>
+                            </div>
+                        </div>
+                        <div class="preview-hero">
+                            <h1>Professional Business Theme</h1>
+                            <p>A modern, responsive WordPress theme designed for businesses and corporate websites with clean design and powerful features.</p>
+                            <a href="#" class="preview-btn">Get Started</a>
+                        </div>
+                        <div class="preview-features">
+                            <div class="preview-feature">
+                                <i class="fas fa-mobile-alt"></i>
+                                <h3>Responsive Design</h3>
+                                <p>Looks great on all devices</p>
+                            </div>
+                            <div class="preview-feature">
+                                <i class="fas fa-bolt"></i>
+                                <h3>Fast Loading</h3>
+                                <p>Optimized for performance</p>
+                            </div>
+                            <div class="preview-feature">
+                                <i class="fas fa-cog"></i>
+                                <h3>Customizable</h3>
+                                <p>Easy to customize without code</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="theme-info">
+            <div class="theme-details">
+                <h2>BusinessPro - Professional Business Theme</h2>
+                <div class="theme-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-user"></i>
+                        <span>ThemeFusion</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Updated: May 2023</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-download"></i>
+                        <span>12,540 Sales</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-star"></i>
+                        <span>4.9/5 Rating</span>
+                    </div>
+                </div>
+                <p class="theme-description">
+                    BusinessPro is a premium WordPress theme designed for modern businesses, corporate websites, and professional portfolios. With its clean design and powerful customization options, you can create a stunning website that represents your brand perfectly.
+                </p>
+                <h3>Key Features</h3>
+                <div class="theme-features">
+                    <div class="theme-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Fully Responsive Design</span>
+                    </div>
+                    <div class="theme-feature">
+                        <i class="fas fa-check"></i>
+                        <span>WooCommerce Compatible</span>
+                    </div>
+                    <div class="theme-feature">
+                        <i class="fas fa-check"></i>
+                        <span>One-Click Demo Import</span>
+                    </div>
+                    <div class="theme-feature">
+                        <i class="fas fa-check"></i>
+                        <span>SEO Optimized</span>
+                    </div>
+                    <div class="theme-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Translation Ready</span>
+                    </div>
+                    <div class="theme-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Lifetime Updates</span>
+                    </div>
+                </div>
+            </div>
+            <div class="theme-purchase">
+                <div class="price">$59</div>
+                <button class="purchase-btn">Add to Cart</button>
+                <button class="purchase-btn" style="background: #4CAF50;">Buy Now</button>
+                <p class="license-info">Includes 6 months of support</p>
+            </div>
+        </div>
+
+        <div class="related-themes">
+            <h2 class="section-title">Related Themes</h2>
+            <div class="theme-grid">
+                <div class="theme-card">
+                    <div class="theme-img" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        PortfolioMaster
+                    </div>
+                    <div class="theme-card-info">
+                        <h3>PortfolioMaster</h3>
+                        <p>Creative portfolio theme for designers and artists</p>
+                        <div class="theme-card-price">
+                            <span class="theme-price">$49</span>
+                            <button class="view-theme">View Demo</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-img" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        ShopEcommerce
+                    </div>
+                    <div class="theme-card-info">
+                        <h3>ShopEcommerce</h3>
+                        <p>Modern eCommerce theme with advanced features</p>
+                        <div class="theme-card-price">
+                            <span class="theme-price">$69</span>
+                            <button class="view-theme">View Demo</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="theme-card">
+                    <div class="theme-img" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        BlogWave
+                    </div>
+                    <div class="theme-card-info">
+                        <h3>BlogWave</h3>
+                        <p>Minimal blog theme for content creators</p>
+                        <div class="theme-card-price">
+                            <span class="theme-price">$39</span>
+                            <button class="view-theme">View Demo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Thememarket</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Affiliate Program</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Help & Support</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Forums</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Theme Development</a></li>
+                        <li><a href="#">Code Standards</a></li>
+                        <li><a href="#">Submit a Theme</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Thememarket. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Device selector functionality
+        document.querySelectorAll('.device-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options
+                document.querySelectorAll('.device-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+                
+                // Update device button text
+                const deviceName = this.textContent.trim();
+                const deviceIcon = this.querySelector('i').className;
+                
+                document.querySelector('.device-btn').innerHTML = `
+                    <i class="${deviceIcon}"></i>
+                    ${deviceName}
+                    <i class="fas fa-chevron-down"></i>
+                `;
+                
+                // In a real implementation, this would change the preview size
+                alert(`Preview device changed to: ${deviceName}`);
+            });
+        });
+
+        // Purchase button functionality
+        document.querySelectorAll('.purchase-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const themeName = document.querySelector('.theme-details h2').textContent;
+                alert(`Added "${themeName}" to your cart!`);
+            });
+        });
+
+        // View theme buttons
+        document.querySelectorAll('.view-theme').forEach(button => {
+            button.addEventListener('click', function() {
+                const themeName = this.closest('.theme-card-info').querySelector('h3').textContent;
+                alert(`Opening demo for "${themeName}"`);
+            });
+        });
+    </script>
+</body>
+</html>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
